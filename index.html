@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Allianz Ayudhya – Personal Financial Structure</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* ─── RESET ─────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:12.5px}
+body{font-family:'Sarabun',sans-serif;background:#dde3ee;color:#18243a;min-height:100vh;padding:10px}
+
+/* ─── PRINT ──────────────────────────────────── */
+@media print{
+  body{background:#fff;padding:0;font-size:11px}
+  .np{display:none!important}
+  .page{box-shadow:none;border-radius:0}
+  .modal-overlay{display:none!important}
+  @page{size:A4 landscape;margin:6mm}
+}
+
+/* ─── PAGE ───────────────────────────────────── */
+.page{background:#fff;border-radius:10px;box-shadow:0 6px 36px rgba(0,30,90,.18);overflow:hidden;max-width:1360px;margin:0 auto}
+
+/* ─── HEADER ─────────────────────────────────── */
+.hdr{background:linear-gradient(135deg,#001442 0%,#002b80 55%,#0044cc 100%);padding:9px 18px;display:flex;align-items:center;justify-content:space-between}
+.hdr-left{display:flex;align-items:center;gap:14px}
+.eagle{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#c8900a,#f5b820);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 14px rgba(245,184,32,.45)}
+.brand strong{color:#fff;font-family:'Cormorant Garamond',serif;font-size:21px;letter-spacing:2px}
+.brand small{display:block;color:rgba(255,255,255,.5);font-size:9px;letter-spacing:3.5px;text-transform:uppercase}
+.hdr-title{color:#fff;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;letter-spacing:.5px;border-left:1px solid rgba(255,255,255,.25);padding-left:14px}
+.hdr-right{display:flex;gap:7px;align-items:center}
+.mode-toggle{display:flex;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,.2)}
+.mode-btn{padding:5px 12px;color:rgba(255,255,255,.7);font-size:11px;font-weight:600;cursor:pointer;transition:.2s;font-family:'Sarabun',sans-serif;border:none;background:transparent}
+.mode-btn.on{background:rgba(255,255,255,.25);color:#fff}
+.hbtn{padding:5px 13px;border-radius:6px;font-family:'Sarabun',sans-serif;font-size:11.5px;font-weight:600;cursor:pointer;border:none;transition:.2s}
+.hbtn.gold{background:linear-gradient(135deg,#c8900a,#f5b820);color:#fff}
+.hbtn.gold:hover{opacity:.9}
+.hbtn.outline{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.hbtn.outline:hover{background:rgba(255,255,255,.23)}
+
+/* ─── KPI STRIP ──────────────────────────────── */
+.kpi-strip{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid #d4dcea}
+.kpi{padding:8px 14px;text-align:center;border-right:1px solid #d4dcea;position:relative}
+.kpi:last-child{border-right:none}
+.kpi-lbl{font-size:10px;color:#6b7a9a;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.kpi-val{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;line-height:1.1;margin-top:1px}
+.kpi-val.blue{color:#002b80}.kpi-val.gold{color:#b87800}.kpi-val.green{color:#15693f}.kpi-val.red{color:#b02020}.kpi-val.teal{color:#0c6e7a}
+.kpi-sub{font-size:9.5px;color:#8b9ab8;margin-top:1px}
+.kpi-bar{position:absolute;bottom:0;left:0;height:3px;border-radius:0 2px 2px 0;transition:width .6s}
+.kpi-bar.blue{background:#002b80}.kpi-bar.gold{background:#c8900a}.kpi-bar.green{background:#15693f}.kpi-bar.red{background:#b02020}
+
+/* ─── BODY 3-COL ─────────────────────────────── */
+.body{display:grid;grid-template-columns:300px 1fr 310px;gap:0;background:#f4f7fc;min-height:0}
+.col{padding:12px 11px}
+.col.mid{border-left:1px solid #d4dcea;border-right:1px solid #d4dcea}
+
+/* ─── SECTION TITLES ─────────────────────────── */
+.stitle{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#fff;background:linear-gradient(90deg,#002b80,#0044cc);padding:3px 10px;border-radius:3px;display:inline-block;margin-bottom:7px}
+.stitle.gold{background:linear-gradient(90deg,#8b5e00,#c8900a)}
+.stitle.green{background:linear-gradient(90deg,#0a4a28,#15693f)}
+.stitle.teal{background:linear-gradient(90deg,#0a4a52,#0c6e7a)}
+.stitle.gray{background:linear-gradient(90deg,#3a4560,#5a6a8a)}
+
+/* ─── FIELD ROWS ─────────────────────────────── */
+.fr{display:flex;align-items:center;gap:5px;margin-bottom:5px}
+.fl{background:#002b80;color:#fff;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:3px;min-width:64px;text-align:center;white-space:nowrap;flex-shrink:0}
+.fl.gold{background:#b87800}.fl.gr{background:#15693f}.fl.gy{background:#5a6a8a}.fl.te{background:#0c6e7a}.fl.rd{background:#b02020}
+.fi{flex:1;border:1px solid #c2cce0;border-radius:3px;padding:3px 7px;font-family:'Sarabun',sans-serif;font-size:12px;background:#fff;color:#18243a;outline:none;transition:.15s;min-width:0}
+.fi:focus{border-color:#002b80;background:#f0f5ff}
+.fi.n{text-align:right;font-weight:600}
+.fi.ro{background:#eef2f8;color:#444}
+.fsel{border:1px solid #c2cce0;border-radius:3px;padding:3px 5px;font-family:'Sarabun',sans-serif;font-size:12px;background:#fff;color:#18243a;outline:none;cursor:pointer}
+.fi.xs{width:46px;flex:none}
+.unit{font-size:10.5px;color:#7a8aaa;white-space:nowrap}
+.pct{font-size:11px;font-weight:700;color:#002b80;min-width:32px;text-align:right}
+
+/* ─── MONEY ROWS ─────────────────────────────── */
+.mrow{border-radius:5px;padding:6px 10px;margin-bottom:6px}
+.mrow.income{background:#ecf3ff;border:1.5px solid #002b80}
+.mrow.saving{background:#edfaf3;border:1.5px solid #15693f}
+.mrow.fixexp{background:#fff8ec;border:1.5px solid #c8900a}
+.mrow.varexp{background:#fff4e8;border:1.5px dashed #e07000}
+.mrow.net{background:#e8f4ff;border:2px solid #002b80}
+.mrow-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mrow-lbl{font-size:11px;font-weight:700}
+.mrow.income .mrow-lbl{color:#002b80}
+.mrow.saving .mrow-lbl{color:#15693f}
+.mrow.fixexp .mrow-lbl{color:#7a5000}
+.mrow.varexp .mrow-lbl{color:#b85000}
+.mrow.net .mrow-lbl{color:#002b80}
+.mrow-val{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700}
+.mrow.income .mrow-val{color:#002b80}
+.mrow.saving .mrow-val{color:#15693f}
+.mrow.fixexp .mrow-val{color:#7a5000}
+.mrow.varexp .mrow-val{color:#b85000}
+.mrow.net .mrow-val{color:#002b80;font-size:19px}
+.mrow-sub{font-size:10px;color:#7a8aaa;margin-top:1px}
+.minput{border:1px solid rgba(0,0,0,.15);border-radius:3px;padding:2px 6px;font-family:'Sarabun',sans-serif;font-size:12px;font-weight:600;text-align:right;background:rgba(255,255,255,.6);outline:none;width:100px}
+.mrow.income .minput{color:#002b80;border-color:rgba(0,43,128,.25)}
+.mrow.saving .minput{color:#15693f;border-color:rgba(21,105,63,.25)}
+.mrow.fixexp .minput{color:#7a5000;border-color:rgba(200,144,10,.3)}
+.mrow.varexp .minput{color:#b85000;border-color:rgba(224,112,0,.3)}
+
+/* ─── CARD ───────────────────────────────────── */
+.card{background:#fff;border:1px solid #d4dcea;border-radius:6px;padding:9px 10px;margin-bottom:8px}
+.card-h{font-size:10.5px;font-weight:700;color:#002b80;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;border-bottom:1px solid #eef2f8;padding-bottom:4px;display:flex;align-items:center;gap:6px}
+
+/* ─── TABLE ──────────────────────────────────── */
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.tbl th{background:#f0f4fa;color:#5a6a8a;font-weight:700;padding:5px 7px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+.tbl td{padding:5px 7px;border-bottom:1px solid #eef2f8;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:#f8faff}
+.tbl-wrap{overflow-x:auto}
+
+/* ─── CHART ──────────────────────────────────── */
+.chart-box{background:#fff;border:1px solid #d4dcea;border-radius:6px;padding:8px;margin-bottom:8px}
+.chart-title{font-size:10.5px;font-weight:700;color:#002b80;text-align:center;margin-bottom:4px}
+.cw{position:relative;height:185px}
+.cw.sm{height:150px}
+.cw.lg{height:210px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:5px}
+.leg-item{display:flex;align-items:center;gap:3px;font-size:10px;color:#4a5a78}
+.leg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+/* ─── GAUGE ──────────────────────────────────── */
+.gauge-row{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.gauge-lbl{font-size:10.5px;color:#4a5a78;min-width:80px}
+.gauge-bar{flex:1;background:#e4eaf4;border-radius:10px;height:7px;overflow:hidden}
+.gauge-fill{height:100%;border-radius:10px;transition:width .6s}
+.gf-blue{background:linear-gradient(90deg,#002b80,#0044cc)}
+.gf-gold{background:linear-gradient(90deg,#8b5e00,#c8900a)}
+.gf-green{background:linear-gradient(90deg,#0a4a28,#15693f)}
+.gf-red{background:linear-gradient(90deg,#8b1a14,#c02020)}
+.gauge-pct{font-size:10px;font-weight:700;min-width:30px;text-align:right}
+
+/* ─── GOAL ───────────────────────────────────── */
+.goal{border-left:3px solid #002b80;padding:5px 8px;background:#f0f4ff;border-radius:0 5px 5px 0;margin-bottom:5px}
+.goal.mid{border-left-color:#c8900a;background:#fffaf0}
+.goal.long{border-left-color:#15693f;background:#f0fff6}
+.goal-badge{font-size:9.5px;font-weight:700;color:#fff;background:#002b80;padding:1px 7px;border-radius:10px;display:inline-block;margin-bottom:3px}
+.goal-badge.mid{background:#c8900a}.goal-badge.long{background:#15693f}
+.goal-items{font-size:11px;color:#333;line-height:1.9}
+
+/* ─── PRODUCT TABLE ENHANCED ─────────────────── */
+.prod-section{margin-bottom:8px}
+.prod-cat{font-size:10px;font-weight:700;color:#fff;padding:3px 9px;border-radius:3px;margin-bottom:4px;display:inline-block}
+.pc-blue{background:#002b80}.pc-teal{background:#0c6e7a}.pc-gold{background:#c8900a}.pc-green{background:#15693f}.pc-red{background:#8b1a14}.pc-purple{background:#5e3a8a}
+
+/* ─── PILL ───────────────────────────────────── */
+.pill{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700}
+.pr{background:#fde8e6;color:#8b1a14}.py{background:#fef3d4;color:#7a5000}.pg{background:#d2f0e4;color:#0a4a28}.pb{background:#dce8ff;color:#002b80}.pt{background:#d0f0f5;color:#084a55}
+
+/* ─── FINANCIAL STRUCT ───────────────────────── */
+.struct-row{display:grid;grid-template-columns:28px 1fr auto;gap:6px;align-items:start;padding:5px 0;border-bottom:1px dotted #d4dcea}
+.struct-row:last-child{border-bottom:none}
+.struct-num{width:22px;height:22px;border-radius:50%;background:#002b80;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.struct-content{}
+.struct-name{font-size:11.5px;font-weight:700;color:#18243a}
+.struct-sub{font-size:10px;color:#6b7a9a;margin-top:1px;line-height:1.5}
+.struct-right{text-align:right;flex-shrink:0}
+.struct-amt{font-size:12px;font-weight:700;color:#002b80;font-family:'Cormorant Garamond',serif}
+.struct-prem{font-size:9.5px;color:#6b7a9a}
+
+/* ─── REMARK ─────────────────────────────────── */
+.remark{background:#fff;border:1px solid #d4dcea;border-radius:5px;padding:6px 10px;margin:0 11px 6px}
+.remark-hd{font-size:10px;font-weight:700;color:#b02020;margin-bottom:2px}
+.remark-body{font-size:11px;color:#333;line-height:1.7}
+
+/* ─── ADVISORY ───────────────────────────────── */
+.adv-box{background:linear-gradient(135deg,#001240,#002b80);border-radius:6px;padding:9px 11px;color:#fff;margin-bottom:8px}
+.adv-title{font-size:9.5px;font-weight:700;opacity:.65;text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px}
+.adv-row{display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px}
+.adv-k{opacity:.7}.adv-v{font-weight:700}
+.adv-hl{background:rgba(255,255,255,.1);border-radius:5px;padding:5px 9px;font-size:11.5px;font-weight:700;text-align:center;margin-top:7px}
+
+/* ─── TAX SAVING ─────────────────────────────── */
+.tax-box{background:linear-gradient(135deg,#082808,#0a5a1e);border-radius:6px;padding:8px 10px;color:#fff;margin-bottom:8px}
+.tax-row{display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px}
+.tax-k{opacity:.7}.tax-v{font-weight:700}
+.tax-total{background:rgba(255,255,255,.12);border-radius:4px;padding:5px 8px;text-align:center;font-size:13px;font-weight:700;color:#90f0b0;margin-top:6px}
+
+/* ─── DIVIDER ────────────────────────────────── */
+hr{border:none;border-top:1px solid #d4dcea;margin:7px 0}
+
+/* ─── ROW UTILS ──────────────────────────────── */
+.fb{display:flex;justify-content:space-between;align-items:center}
+.mt6{margin-top:6px}.mt8{margin-top:8px}
+.f10{font-size:10px}.f11{font-size:11px}.f12{font-size:12px}.f14{font-size:14px}
+.tm{color:#6b7a9a}.fw{font-weight:700}.ok{color:#15693f}.warn{color:#b87800}.err{color:#b02020}.blue{color:#002b80}
+
+/* ─── FOOTER ─────────────────────────────────── */
+.footer{background:#f0f4fa;border-top:1px solid #d4dcea;padding:5px 16px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#7a8aaa}
+.confidential{color:#b02020;font-weight:700;font-style:italic;font-size:10.5px}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.page{animation:fadeIn .3s ease}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══ HEADER ══ -->
+<div class="hdr">
+  <div class="hdr-left">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="eagle">🦅</div>
+      <div class="brand"><strong>ALLIANZ</strong><small>Ayudhya · Life Insurance</small></div>
+    </div>
+    <div class="hdr-title">Personal Financial Structure</div>
+  </div>
+  <div class="hdr-right">
+    <div class="mode-toggle">
+      <button class="mode-btn on" onclick="setMode('personal')">👤 บุคคล</button>
+      <button class="mode-btn" onclick="setMode('corporate')">🏢 บริษัท</button>
+    </div>
+    <button class="hbtn outline np" onclick="resetForm()">🔄 รีเซ็ต</button>
+    <button class="hbtn gold np" onclick="window.print()">🖨️ พิมพ์</button>
+  </div>
+</div>
+
+<!-- ══ KPI STRIP ══ -->
+<div class="kpi-strip">
+  <div class="kpi">
+    <div class="kpi-lbl">รายได้ต่อปี</div>
+    <div class="kpi-val blue" id="kpi1">฿0</div>
+    <div class="kpi-sub" id="kpi1s">—</div>
+    <div class="kpi-bar blue" id="kb1" style="width:0%"></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-lbl">สัดส่วนการออม</div>
+    <div class="kpi-val gold" id="kpi2">0%</div>
+    <div class="kpi-sub">เป้าหมาย ≥ 20%</div>
+    <div class="kpi-bar gold" id="kb2" style="width:0%"></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-lbl">รายจ่ายทั้งหมด/ปี</div>
+    <div class="kpi-val red" id="kpi3">฿0</div>
+    <div class="kpi-sub" id="kpi3s">—</div>
+    <div class="kpi-bar red" id="kb3" style="width:0%"></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-lbl">กระแสเงินสดสุทธิ</div>
+    <div class="kpi-val green" id="kpi4">฿0</div>
+    <div class="kpi-sub" id="kpi4s">—</div>
+    <div class="kpi-bar green" id="kb4" style="width:0%"></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-lbl">ลดหย่อนภาษีได้</div>
+    <div class="kpi-val teal" id="kpi5">฿0</div>
+    <div class="kpi-sub">จากแผนประกันทั้งหมด</div>
+    <div class="kpi-bar" style="background:#0c6e7a" id="kb5"></div>
+  </div>
+</div>
+
+<!-- ══ BODY ══ -->
+<div class="body">
+
+<!-- ─── LEFT COL ──────────────────────────────── -->
+<div class="col">
+
+  <!-- Personal / Corporate toggle section -->
+  <div id="sec-personal">
+    <div class="stitle">👤 ข้อมูลส่วนตัว</div>
+    <div class="fr"><span class="fl">ชื่อ-สกุล</span><input class="fi" id="fname" placeholder="ชื่อ-นามสกุล" oninput="calc()"></div>
+    <div class="fr">
+      <span class="fl">อายุ</span><input class="fi xs n" id="fage" type="number" value="40" min="18" max="75" oninput="calc()">
+      <span class="unit">ปี</span>
+      <span class="fl" style="margin-left:4px">เพศ</span>
+      <select class="fsel" id="fgender"><option value="f">หญิง</option><option value="m">ชาย</option></select>
+    </div>
+    <div class="fr"><span class="fl">สถานภาพ</span><select class="fsel" id="fstatus" style="flex:1"><option>สมรส</option><option>โสด</option><option>หย่าร้าง</option><option>หม้าย</option></select></div>
+    <div class="fr">
+      <span class="fl">บุตร</span><input class="fi xs n" id="fkids" type="number" value="1" min="0" oninput="calc()">
+      <span class="unit">คน</span>
+      <span class="fl gold" style="margin-left:4px">อุปถัมภ์</span>
+      <input class="fi xs n" id="fdep" type="number" value="2" min="0" oninput="calc()">
+      <span class="unit">คน</span>
+    </div>
+    <div class="fr"><span class="fl">อาชีพ</span>
+      <select class="fsel" style="flex:1" id="foccup" onchange="calc()">
+        <option>ตัวแทนประกันชีวิต</option><option>พนักงานเอกชน</option><option>ข้าราชการ</option>
+        <option>เจ้าของธุรกิจ</option><option>แพทย์/วิชาชีพ</option><option>อาชีพอิสระ</option>
+      </select>
+    </div>
+    <div class="fr"><span class="fl">โทรศัพท์</span><input class="fi" id="fphone" placeholder="มือถือ / บ้าน"></div>
+    <div class="fr"><span class="fl gy">e-mail</span><input class="fi" id="femail" placeholder="อีเมล"></div>
+  </div>
+
+  <div id="sec-corporate" style="display:none">
+    <div class="stitle">🏢 ข้อมูลบริษัท</div>
+    <div class="fr"><span class="fl">ชื่อบริษัท</span><input class="fi" id="cname" placeholder="ชื่อบริษัท" oninput="calc()"></div>
+    <div class="fr"><span class="fl">ผู้ติดต่อ</span><input class="fi" id="ccontact" placeholder="ชื่อผู้ติดต่อ" oninput="calc()"></div>
+    <div class="fr"><span class="fl">ประเภท</span>
+      <select class="fsel" style="flex:1" id="ctype" onchange="calc()">
+        <option>บริษัทจำกัด (Ltd.)</option><option>บริษัทมหาชน (Plc.)</option>
+        <option>ห้างหุ้นส่วนจำกัด</option><option>ธุรกิจเจ้าของคนเดียว</option><option>SME</option>
+      </select>
+    </div>
+    <div class="fr">
+      <span class="fl">พนักงาน</span><input class="fi xs n" id="cemp" type="number" value="50" min="1" oninput="calc()">
+      <span class="unit">คน</span>
+    </div>
+    <div class="fr"><span class="fl">อุตสาหกรรม</span>
+      <select class="fsel" style="flex:1" id="cindustry">
+        <option>เทคโนโลยี</option><option>อาหารและเครื่องดื่ม</option><option>การเงิน</option>
+        <option>สุขภาพ/เวชกรรม</option><option>ค้าปลีก</option><option>อื่นๆ</option>
+      </select>
+    </div>
+    <div class="fr"><span class="fl">โทรศัพท์</span><input class="fi" id="cphone" placeholder="เบอร์บริษัท"></div>
+    <div class="fr"><span class="fl gy">e-mail</span><input class="fi" id="cemail" placeholder="อีเมลบริษัท"></div>
+  </div>
+
+  <hr>
+  <div class="stitle gold">💰 รายรับ – รายจ่าย (ต่อปี)</div>
+
+  <div class="mrow income">
+    <div class="mrow-top">
+      <span class="mrow-lbl">💵 รายได้ต่อปี</span>
+      <div style="display:flex;align-items:center;gap:4px">
+        <input class="minput" id="income-y" type="number" value="2460000" oninput="calc()">
+        <span class="unit">บาท</span>
+        <span class="pct" id="pct-i">100%</span>
+      </div>
+    </div>
+    <div class="mrow-sub" id="income-m-lbl">฿205,000 / เดือน</div>
+  </div>
+
+  <div class="mrow saving">
+    <div class="mrow-top">
+      <span class="mrow-lbl">🏦 ออม / ลงทุน ต่อปี</span>
+      <div style="display:flex;align-items:center;gap:4px">
+        <input class="minput" id="save-y" type="number" value="320000" oninput="calc()">
+        <span class="unit">บาท</span>
+        <span class="pct" id="pct-s" style="color:#15693f">13%</span>
+      </div>
+    </div>
+    <div class="mrow-sub" id="save-m-lbl">฿26,667 / เดือน</div>
+  </div>
+
+  <div class="mrow fixexp">
+    <div class="mrow-top">
+      <span class="mrow-lbl">🔒 รายจ่ายคงที่/เดือน</span>
+      <div style="display:flex;align-items:center;gap:4px">
+        <input class="minput" id="fix-m" type="number" value="50783" oninput="calc()">
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="mrow-sub" id="fix-y-lbl">฿609,396 / ปี</div>
+  </div>
+
+  <div class="mrow varexp">
+    <div class="mrow-top">
+      <span class="mrow-lbl">✨ รายจ่ายผันแปร/เดือน</span>
+      <div style="display:flex;align-items:center;gap:4px">
+        <input class="minput" id="var-m" type="number" value="127333" oninput="calc()">
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="mrow-sub" id="var-y-lbl">฿1,527,996 / ปี</div>
+  </div>
+
+  <div class="mrow net">
+    <div class="mrow-top">
+      <span class="mrow-lbl">💧 กระแสเงินสดสุทธิ</span>
+      <span class="mrow-val" id="net-val">฿2,600</span>
+    </div>
+    <div class="mrow-sub" id="net-y-lbl">ต่อเดือน | ฿31,200 / ปี</div>
+  </div>
+
+  <!-- Emergency & Savings -->
+  <div class="card mt6">
+    <div class="card-h">🏦 สินทรัพย์ปัจจุบัน</div>
+    <div class="fr"><span class="fl gy">เงินสำรอง</span><input class="fi n" id="curr-save" type="number" value="500000" oninput="calc()"><span class="unit">บาท</span></div>
+    <div class="fr"><span class="fl gy">หนี้สินรวม</span><input class="fi n" id="total-debt" type="number" value="1200000" oninput="calc()"><span class="unit">บาท</span></div>
+    <div class="fr"><span class="fl gy">มูลค่าทรัพย์สิน</span><input class="fi n" id="asset-val" type="number" value="3000000" oninput="calc()"><span class="unit">บาท</span></div>
+    <hr>
+    <div class="fb f11"><span class="tm">มูลค่าสุทธิ (Net Worth)</span><span class="fw blue" id="networth">฿2,300,000</span></div>
+  </div>
+</div><!-- /left -->
+
+
+<!-- ─── MIDDLE COL ────────────────────────────── -->
+<div class="col mid">
+
+  <!-- Cash Flow Chart + Gauges -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+    <div class="chart-box">
+      <div class="chart-title">Cash Flow Analysis</div>
+      <div class="cw sm"><canvas id="cfPie"></canvas></div>
+      <div class="legend" id="cfLegend"></div>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div class="card-h">⚖️ สัดส่วนการเงิน</div>
+      <div class="gauge-row"><span class="gauge-lbl">🔒 Fix Exps</span><div class="gauge-bar"><div class="gauge-fill gf-blue" id="gf-fix" style="width:25%"></div></div><span class="gauge-pct" id="gp-fix">25%</span></div>
+      <div class="gauge-row"><span class="gauge-lbl">✨ Avb Exps</span><div class="gauge-bar"><div class="gauge-fill gf-gold" id="gf-var" style="width:62%"></div></div><span class="gauge-pct" id="gp-var">62%</span></div>
+      <div class="gauge-row"><span class="gauge-lbl">🏦 Saving</span><div class="gauge-bar"><div class="gauge-fill gf-green" id="gf-save" style="width:13%"></div></div><span class="gauge-pct" id="gp-save">13%</span></div>
+      <div class="gauge-row"><span class="gauge-lbl">💧 Net Cash</span><div class="gauge-bar"><div class="gauge-fill gf-red" id="gf-net" style="width:1%"></div></div><span class="gauge-pct" id="gp-net">1%</span></div>
+      <hr>
+      <div class="adv-box" style="padding:6px 8px">
+        <div class="adv-row" style="font-size:10px"><span class="adv-k">ไม่ควรเกิน 60%</span><span class="adv-v" id="adv60">฿1,476,000/ปี</span></div>
+        <div class="adv-row" style="font-size:10px"><span class="adv-k">ฉุกเฉิน 6 เดือน</span><span class="adv-v" id="advemg">฿0</span></div>
+        <div class="adv-hl" id="adv-hl" style="font-size:11px">กรอกข้อมูลเพื่อประเมิน</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Retirement Planning -->
+  <div class="card">
+    <div class="card-h">🏖️ วางแผนเกษียณ</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:7px">
+      <div><div class="f10 tm" style="margin-bottom:3px">อายุเกษียณ</div><input class="fi n" id="r-age" type="number" value="60" min="45" max="70" oninput="calcRetire()" style="width:100%"></div>
+      <div><div class="f10 tm" style="margin-bottom:3px">รายจ่าย/เดือน</div><input class="fi n" id="r-exp" type="number" value="50000" oninput="calcRetire()" style="width:100%"></div>
+      <div><div class="f10 tm" style="margin-bottom:3px">ผลตอบแทน%</div><input class="fi n" id="r-ret" type="number" value="5" step="0.5" oninput="calcRetire()" style="width:100%"></div>
+      <div><div class="f10 tm" style="margin-bottom:3px">เงินเฟ้อ%</div><input class="fi n" id="r-inf" type="number" value="3" step="0.5" oninput="calcRetire()" style="width:100%"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="cw sm"><canvas id="retireC"></canvas></div>
+      <div>
+        <div class="fb f11 mb" style="margin-bottom:4px"><span class="tm">เงินที่ต้องการ ณ วันเกษียณ</span><span class="fw blue" id="r-need">—</span></div>
+        <div class="fb f11" style="margin-bottom:4px"><span class="tm">เงินออมปัจจุบัน (FV)</span><span class="fw ok" id="r-have">—</span></div>
+        <div class="fb f11" style="margin-bottom:4px"><span class="tm">ยังขาดอยู่</span><span class="fw err" id="r-gap">—</span></div>
+        <div class="fb f11" style="margin-bottom:4px"><span class="tm">ต้องออมเพิ่ม/เดือน</span><span class="fw warn" id="r-add">—</span></div>
+        <div class="fb f11" style="margin-bottom:4px"><span class="tm">เกษียณอีก</span><span class="fw" id="r-yrs">— ปี</span></div>
+        <hr>
+        <div class="fb f10"><span class="tm">แนะนำ</span><span style="color:#0c6e7a;font-weight:700;font-size:10px" id="r-rec">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Financial Structure (Pyramid) -->
+  <div class="card">
+    <div class="card-h">🏗️ โครงสร้างการเงินเฉพาะบุคคล (Financial Structure)</div>
+    <div id="struct-container"></div>
+  </div>
+
+  <!-- Goals -->
+  <div class="card">
+    <div class="card-h">🎯 เป้าหมายทางการเงิน</div>
+    <div class="goal">
+      <div class="goal-badge">ระยะสั้น ≤ 2 ปี</div>
+      <div class="goal-items" id="g-short">
+        1. วางแผนป้องกันรายได้ครอบครัว<br>2. เพิ่มมูลค่าเงินออม<br>3. วางแผนภาษี<br>4. บริหารเงินสำรองฉุกเฉิน
+      </div>
+    </div>
+    <div class="goal mid">
+      <div class="goal-badge mid">ระยะกลาง 2–7 ปี</div>
+      <div class="goal-items" id="g-mid">
+        1. ซื้อบ้าน 1.5 ล้าน (ดาวน์ 500,000)<br>2. ออมเพื่อการศึกษาบุตร<br>3. สร้างกระแสเงินสดเพิ่ม
+      </div>
+    </div>
+    <div class="goal long">
+      <div class="goal-badge long">ระยะยาว 7 ปีขึ้นไป</div>
+      <div class="goal-items" id="g-long">
+        1. การศึกษาบุตร ปริญญาตรี Inter ในประเทศ<br>2. Retire @60 ค่าใช้จ่าย 50,000 บาท/เดือน<br>3. สร้างมรดกทางการเงิน
+      </div>
+    </div>
+  </div>
+</div><!-- /mid -->
+
+
+<!-- ─── RIGHT COL ─────────────────────────────── -->
+<div class="col">
+
+  <!-- Risk Profile -->
+  <div class="stitle">⚖️ ระดับความเสี่ยงลงทุน</div>
+  <div class="card" style="margin-bottom:8px">
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-bottom:7px" id="risk-btns">
+      <div onclick="setRisk(1)" id="rb1" class="risk-b" style="text-align:center;padding:5px 2px;border-radius:4px;border:1.5px solid #d4dcea;cursor:pointer;font-size:11px;transition:.15s">🐢<br><span style="font-size:9px">ต่ำมาก</span></div>
+      <div onclick="setRisk(2)" id="rb2" class="risk-b" style="text-align:center;padding:5px 2px;border-radius:4px;border:1.5px solid #d4dcea;cursor:pointer;font-size:11px;transition:.15s">🦊<br><span style="font-size:9px">ต่ำ</span></div>
+      <div onclick="setRisk(3)" id="rb3" class="risk-b sel" style="text-align:center;padding:5px 2px;border-radius:4px;border:1.5px solid #002b80;background:#e8f0ff;cursor:pointer;font-size:11px">🌿<br><span style="font-size:9px;font-weight:700;color:#002b80">กลาง</span></div>
+      <div onclick="setRisk(4)" id="rb4" class="risk-b" style="text-align:center;padding:5px 2px;border-radius:4px;border:1.5px solid #d4dcea;cursor:pointer;font-size:11px;transition:.15s">🦅<br><span style="font-size:9px">สูง</span></div>
+      <div onclick="setRisk(5)" id="rb5" class="risk-b" style="text-align:center;padding:5px 2px;border-radius:4px;border:1.5px solid #d4dcea;cursor:pointer;font-size:11px;transition:.15s">🚀<br><span style="font-size:9px">สูงมาก</span></div>
+    </div>
+    <div class="cw sm"><canvas id="allocC"></canvas></div>
+  </div>
+
+  <!-- Tax Saving Box -->
+  <div class="tax-box">
+    <div style="font-size:9.5px;font-weight:700;opacity:.6;text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px">🌿 สิทธิลดหย่อนภาษีจากประกัน</div>
+    <div class="tax-row"><span class="tax-k">ประกันชีวิต (สูงสุด 100,000)</span><span class="tax-v" id="tax-life">—</span></div>
+    <div class="tax-row"><span class="tax-k">ประกันสุขภาพ (สูงสุด 25,000)</span><span class="tax-v" id="tax-health">—</span></div>
+    <div class="tax-row"><span class="tax-k">ประกันบำนาญ (สูงสุด 200,000)</span><span class="tax-v" id="tax-annuity">—</span></div>
+    <div class="tax-total" id="tax-total">รวมลดหย่อนได้: ฿0</div>
+  </div>
+
+  <!-- Allianz Product Plans -->
+  <div class="stitle teal">🛡️ แผนประกัน Allianz Ayudhya แนะนำ</div>
+
+  <!-- ── Layer 1: ชีวิต ── -->
+  <div class="prod-section">
+    <div class="prod-cat pc-blue">ชั้น 1 · คุ้มครองชีวิต &amp; สะสมทรัพย์</div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>แบบประกัน</th><th>รหัส</th><th>เบี้ยแนะนำ/ปี</th><th>ลดหย่อน</th><th>เลือก</th></tr></thead>
+        <tbody id="prod-life"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── Layer 2: สุขภาพ ── -->
+  <div class="prod-section">
+    <div class="prod-cat pc-teal">ชั้น 2 · ประกันสุขภาพ &amp; โรคร้าย</div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>แบบประกัน</th><th>วงเงิน</th><th>เบี้ยแนะนำ/ปี</th><th>เลือก</th></tr></thead>
+        <tbody id="prod-health"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── Layer 3: Unit Link ── -->
+  <div class="prod-section">
+    <div class="prod-cat pc-gold">ชั้น 3 · Unit Link ควบการลงทุน</div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>แบบประกัน</th><th>จุดเด่น</th><th>เบี้ยแนะนำ/ปี</th><th>เลือก</th></tr></thead>
+        <tbody id="prod-ul"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── Layer 4: บำนาญ ── -->
+  <div class="prod-section">
+    <div class="prod-cat pc-green">ชั้น 4 · ประกันบำนาญ &amp; เกษียณ</div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>แบบประกัน</th><th>รับเงิน</th><th>เบี้ยแนะนำ/ปี</th><th>เลือก</th></tr></thead>
+        <tbody id="prod-annuity"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── Corporate Layer ── -->
+  <div class="prod-section" id="sec-corp-prod" style="display:none">
+    <div class="prod-cat pc-purple">ชั้น 5 · แผนองค์กร (Group Insurance)</div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>แบบ</th><th>คุ้มครอง</th><th>เบี้ยแนะนำ/ปี</th><th>เลือก</th></tr></thead>
+        <tbody id="prod-corp"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Selected summary -->
+  <div class="card" id="selected-summary" style="margin-top:4px">
+    <div class="card-h">✅ แผนที่เลือก – รวมเบี้ยต่อปี</div>
+    <div class="fb f12 fw"><span>เบี้ยรวม / ปี</span><span class="blue" id="total-prem">฿0</span></div>
+    <div class="fb f11 tm" style="margin-top:3px"><span>เบี้ยรวม / เดือน</span><span id="total-prem-m">฿0</span></div>
+    <div class="fb f11 tm" style="margin-top:3px"><span>% ของรายได้</span><span id="total-prem-pct">0%</span></div>
+  </div>
+
+</div><!-- /right -->
+</div><!-- /body -->
+
+<!-- ══ REMARK ══ -->
+<div class="remark">
+  <div class="remark-hd">📝 Remark! บุคคลภายใต้อุปถัมภ์</div>
+  <div class="remark-body" id="remark-txt">1. แม่ อายุ 68 ปี &nbsp;|&nbsp; 2. บุตรชาย 6 ปี (ป.1)</div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<div class="footer">
+  <span>บมจ. อลิอันซ์ อยุธยา ประกันชีวิต · สงวนสิทธิ์ตามกฎหมาย</span>
+  <span class="confidential">** All of your information will be kept confidentially!</span>
+  <span>วันที่จัดทำ: <strong id="fdate"></strong> &nbsp;|&nbsp; ที่ปรึกษา: <strong id="fadvisor">Allianz Advisor</strong></span>
+</div>
+
+</div><!-- /page -->
+
+<script>
+/* ═══════════════════════════════════════════
+   DATA – Allianz Ayudhya Real Products 2025
+═══════════════════════════════════════════ */
+const PRODUCTS = {
+  life: [
+    {name:'My Wealth Legacy', code:'A99/6', purpose:'ตลอดชีพ+มรดก', highlight:'คุ้มครองถึง 99 ปี', basePrem:50000, taxable:100000, priority:'r', tag:'pr'},
+    {name:'Smart Life 10/5',   code:'10/5',  purpose:'สะสมทรัพย์ระยะสั้น', highlight:'จ่าย 5 ปี คุ้มครอง 10 ปี', basePrem:30000, taxable:100000, priority:'r', tag:'pr'},
+    {name:'Smart Saver',       code:'20/10', purpose:'สะสมทรัพย์+ปันผล', highlight:'รับเงินปันผลทุกปี', basePrem:25000, taxable:100000, priority:'y', tag:'py'},
+    {name:'Smart Term 20',     code:'T20',   purpose:'คุ้มครองชีวิต Term', highlight:'เบี้ยถูก คุ้มครองสูง', basePrem:8000, taxable:100000, priority:'y', tag:'py'},
+  ],
+  health: [
+    {name:'My First Class @BDMS', coverage:'120M/ปี', purpose:'ผู้ป่วยใน+นอก+BDMS', basePrem:80000, priority:'r', tag:'pr'},
+    {name:'Luxury Health Prestige',coverage:'110M/ปี',purpose:'เหมาจ่ายครบวงจร',   basePrem:60000, priority:'r', tag:'pr'},
+    {name:'Smarter Health',       coverage:'5M/ปี',  purpose:'เหมาจ่าย IPD+OPD',  basePrem:20000, priority:'r', tag:'pr'},
+    {name:'Superior Health',      coverage:'10M/ปี', purpose:'เหมาจ่าย IPD',       basePrem:35000, priority:'y', tag:'py'},
+    {name:'Beyond Care',          coverage:'30M/ปี', purpose:'เหมาจ่าย IPD+OPD',  basePrem:45000, priority:'y', tag:'py'},
+    {name:'Multi Care (โรคร้าย)', coverage:'81 โรค', purpose:'โรคร้ายแรง เคลมซ้ำได้', basePrem:18000, priority:'y', tag:'py'},
+    {name:'Basic Care',           coverage:'750K/ปี',purpose:'ผู้ป่วยใน ราคาประหยัด', basePrem:8000, priority:'g', tag:'pg'},
+  ],
+  ul: [
+    {name:'My Style Protect',    highlight:'คุ้มครองสูงสุด 250x เบี้ย RPP', purpose:'คุ้มครอง+ลงทุน ยืดหยุ่น', basePrem:60000, tag:'pb'},
+    {name:'My Style Smart Pay 15',highlight:'ชำระเบี้ย 15 ปี',               purpose:'สะสม+คุ้มครองต่อเนื่อง', basePrem:50000, tag:'pb'},
+    {name:'My Style Wealth Ultra',highlight:'MSWHA99 ลงทุน+มรดก',            purpose:'Wealth + Legacy Planning', basePrem:100000, tag:'pb'},
+    {name:'My Style Single Pay',  highlight:'ชำระครั้งเดียว',                purpose:'Single Premium Unit Link',  basePrem:500000, tag:'pb'},
+    {name:'My Style Legacy Ultra',highlight:'MSLA99 ตลอดชีพ+มรดก',          purpose:'Legacy Planning UL',        basePrem:80000, tag:'pb'},
+  ],
+  annuity: [
+    {name:'My Annuity Plus',   receive:'อายุ 55–85 ปี', purpose:'บำนาญ+ลดหย่อนได้', basePrem:30000, tag:'pg'},
+    {name:'My Annuity Five',   receive:'อายุ 60–90 ปี', purpose:'จ่าย 5 ปี ไม่ตรวจ', basePrem:60000, tag:'pg'},
+    {name:'My Annuity 90/5',   receive:'อายุ 60–90 ปี', purpose:'รับรายปีตลอดชีพ',   basePrem:50000, tag:'pg'},
+  ],
+  corp: [
+    {name:'Group Life',      coverage:'คุ้มครองชีวิต',   purpose:'ประกันชีวิตกลุ่ม', basePrem:1500, tag:'pt'},
+    {name:'Group Health',    coverage:'สุขภาพ IPD+OPD', purpose:'ประกันสุขภาพกลุ่ม', basePrem:6000, tag:'pt'},
+    {name:'Group PA',        coverage:'อุบัติเหตุ',      purpose:'ประกันอุบัติเหตุกลุ่ม', basePrem:800, tag:'pt'},
+    {name:'Keyman Insurance',coverage:'คุ้มครองผู้บริหาร',purpose:'ประกันชีวิต Keyman', basePrem:80000, tag:'pr'},
+  ]
+};
+
+const RISK_DATA = {
+  1:{icon:'🐢',name:'ต่ำมาก',ret:2.5,alloc:[{l:'เงินฝาก/พันธบัตร',c:'#002b80',v:80},{l:'กองทุนผสม',c:'#0055cc',v:15},{l:'หุ้น',c:'#c8900a',v:5}]},
+  2:{icon:'🦊',name:'ต่ำ',ret:4.5,alloc:[{l:'ตราสารหนี้',c:'#002b80',v:55},{l:'กองทุนผสม',c:'#0055cc',v:30},{l:'หุ้น',c:'#c8900a',v:15}]},
+  3:{icon:'🌿',name:'ปานกลาง',ret:7,alloc:[{l:'หุ้น',c:'#002b80',v:45},{l:'ตราสารหนี้',c:'#0055cc',v:35},{l:'ทองคำ',c:'#c8900a',v:20}]},
+  4:{icon:'🦅',name:'สูง',ret:10,alloc:[{l:'หุ้น',c:'#002b80',v:70},{l:'ทองคำ',c:'#c8900a',v:15},{l:'ตราสารหนี้',c:'#0055cc',v:15}]},
+  5:{icon:'🚀',name:'สูงมาก',ret:14,alloc:[{l:'หุ้น',c:'#002b80',v:85},{l:'สินทรัพย์ทางเลือก',c:'#c8900a',v:10},{l:'ตราสารหนี้',c:'#0055cc',v:5}]}
+};
+
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+let mode = 'personal', riskLevel = 3;
+let cfChart, retChart, allocChart;
+let selectedProds = new Set();
+
+/* ═══════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const V = id => +$(id)?.value || 0;
+const fmt = n => '฿' + Math.round(n).toLocaleString('th-TH');
+const fmtM = n => n >= 1e6 ? '฿' + (n/1e6).toFixed(2) + 'M' : fmt(n);
+
+/* ═══════════════════════════════════════════
+   MODE TOGGLE
+═══════════════════════════════════════════ */
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('on'));
+  event.target.classList.add('on');
+  $('sec-personal').style.display = m === 'personal' ? '' : 'none';
+  $('sec-corporate').style.display = m === 'corporate' ? '' : 'none';
+  $('sec-corp-prod').style.display = m === 'corporate' ? '' : 'none';
+  renderProducts();
+}
+
+/* ═══════════════════════════════════════════
+   MAIN CALC
+═══════════════════════════════════════════ */
+function calc() {
+  const incY = V('income-y'), saveY = V('save-y');
+  const fixM = V('fix-m'), varM = V('var-m');
+  const currSave = V('curr-save'), debt = V('total-debt'), assets = V('asset-val');
+
+  const incM = incY / 12;
+  const fixY = fixM * 12, varY = varM * 12;
+  const totalExpY = fixY + varY;
+  const netY = incY - saveY - totalExpY;
+  const netM = netY / 12;
+
+  const savePct = incY > 0 ? saveY / incY * 100 : 0;
+  const fixPct  = incY > 0 ? fixY  / incY * 100 : 0;
+  const varPct  = incY > 0 ? varY  / incY * 100 : 0;
+  const netPct  = incY > 0 ? Math.max(netY / incY * 100, 0) : 0;
+
+  // money rows
+  $('income-m-lbl').textContent = fmt(incM) + ' / เดือน';
+  $('save-m-lbl').textContent   = fmt(saveY/12) + ' / เดือน';
+  $('fix-y-lbl').textContent    = fmt(fixY) + ' / ปี';
+  $('var-y-lbl').textContent    = fmt(varY) + ' / ปี';
+  $('net-val').textContent      = fmt(netM);
+  $('net-y-lbl').textContent    = `ต่อเดือน | ${fmt(netY)} / ปี`;
+  $('pct-i').textContent = '100%';
+  $('pct-s').textContent = savePct.toFixed(0) + '%';
+
+  // net worth
+  $('networth').textContent = fmt(assets + currSave - debt);
+
+  // KPI strip
+  $('kpi1').textContent = fmtM(incY);
+  $('kpi1s').textContent = fmt(incM) + '/เดือน';
+  $('kpi2').textContent = savePct.toFixed(1) + '%';
+  $('kpi3').textContent = fmtM(totalExpY);
+  $('kpi3s').textContent = fmt((fixM+varM)) + '/เดือน';
+  $('kpi4').textContent = fmtM(Math.max(netY, 0));
+  $('kpi4s').textContent = fmt(Math.max(netM, 0)) + '/เดือน';
+  $('kb1').style.width = '60%';
+  $('kb2').style.width = Math.min(savePct, 100) + '%';
+  $('kb3').style.width = incY > 0 ? Math.min(totalExpY / incY * 100, 100) + '%' : '0%';
+  $('kb4').style.width = Math.min(netPct * 3, 100) + '%';
+
+  // gauges
+  $('gf-fix').style.width  = Math.min(fixPct, 100) + '%'; $('gp-fix').textContent  = fixPct.toFixed(0) + '%';
+  $('gf-var').style.width  = Math.min(varPct, 100) + '%'; $('gp-var').textContent  = varPct.toFixed(0) + '%';
+  $('gf-save').style.width = Math.min(savePct, 100) + '%';$('gp-save').textContent = savePct.toFixed(0) + '%';
+  $('gf-net').style.width  = Math.min(netPct, 100) + '%'; $('gp-net').textContent  = netPct.toFixed(0) + '%';
+
+  // advisory
+  $('adv60').textContent = fmt(incY * 0.6) + '/ปี';
+  $('advemg').textContent = fmt((fixM + varM) * 6);
+  const ok = savePct >= 20 && (fixPct + varPct) <= 80;
+  $('adv-hl').textContent = ok ? '✅ สุขภาพการเงินดี' : savePct < 10 ? '⚠️ ควรเพิ่มการออม' : '⚠️ รายจ่ายค่อนข้างสูง';
+  $('adv-hl').style.color = ok ? '#90f0b0' : '#ffc080';
+
+  renderCFChart(fixY, varY, saveY, netY);
+  calcRetire();
+  renderProducts();
+  renderStructure();
+  updateTax();
+}
+
+/* ═══════════════════════════════════════════
+   CF PIE
+═══════════════════════════════════════════ */
+function renderCFChart(fix, varE, save, net) {
+  const data = [Math.max(fix,0), Math.max(varE,0), Math.max(save,0), Math.max(net,0)];
+  const total = data.reduce((a,b)=>a+b,0);
+  const labels = ['Fix Exps','Avb Exps','Saving&Invest','Net Cash'];
+  const colors = ['#3a6fc8','#f0a030','#22b870','#50c0f0'];
+  if (cfChart) cfChart.destroy();
+  cfChart = new Chart($('cfPie').getContext('2d'), {
+    type: 'doughnut',
+    data: { labels, datasets: [{ data, backgroundColor: colors, borderWidth: 3, borderColor: '#fff', hoverOffset: 6 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '60%',
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => { const p = (ctx.parsed/total*100).toFixed(1); return ctx.label + ': ' + fmt(ctx.parsed) + ' (' + p + '%)'; }}}
+      }
+    }
+  });
+  $('cfLegend').innerHTML = labels.map((l, i) => {
+    const p = total > 0 ? (data[i]/total*100).toFixed(0) : 0;
+    return `<div class="leg-item"><div class="leg-dot" style="background:${colors[i]}"></div><span>${l}: ${p}%</span></div>`;
+  }).join('');
+}
+
+/* ═══════════════════════════════════════════
+   RETIREMENT
+═══════════════════════════════════════════ */
+function calcRetire() {
+  const age = V('fage') || 40, retAge = V('r-age') || 60, life = 85;
+  const mExp = V('r-exp') || 50000, retRate = (V('r-ret') || 5) / 100;
+  const inf = (V('r-inf') || 3) / 100;
+  const incY = V('income-y'), currSave = V('curr-save');
+  const ytr = Math.max(retAge - age, 1), yir = Math.max(life - retAge, 1);
+  const mExpFV = mExp * Math.pow(1+inf, ytr);
+  const r = retRate / 12, n = yir * 12;
+  const pvNeeded = r > 0 ? mExpFV * (1 - Math.pow(1+r,-n))/r : mExpFV * n;
+  const saveFV = currSave * Math.pow(1+retRate, ytr);
+  const gap = Math.max(pvNeeded - saveFV, 0);
+  const months = ytr * 12, mr = retRate / 12;
+  const mSave = mr > 0 ? gap * mr / (Math.pow(1+mr, months) - 1) : gap / months;
+
+  $('r-need').textContent = fmtM(pvNeeded);
+  $('r-have').textContent = fmtM(saveFV);
+  $('r-gap').textContent  = fmtM(gap);
+  $('r-add').textContent  = fmt(mSave) + '/เดือน';
+  $('r-yrs').textContent  = ytr + ' ปี';
+  $('r-rec').textContent  = pvNeeded > 15e6 ? 'My Style Wealth Ultra + My Annuity Five' : 'My Annuity Plus / My Annuity 90/5';
+
+  const incPct = incY > 0 ? Math.min(saveFV / pvNeeded * 100, 100) : 0;
+  $('kpi4').style.color = netY => '#15693f';
+
+  if (retChart) retChart.destroy();
+  const pts = [], curr = [], tgt = [];
+  for (let y = 0; y <= ytr; y += Math.max(1, Math.floor(ytr/5))) {
+    pts.push((age + y) + 'ปี');
+    curr.push(Math.round(currSave * Math.pow(1+retRate, y)));
+    tgt.push(Math.round(pvNeeded * y / ytr));
+  }
+  retChart = new Chart($('retireC').getContext('2d'), {
+    type: 'bar',
+    data: { labels: pts, datasets: [
+      { label:'ออมสะสม(FV)', data: curr, backgroundColor: 'rgba(0,43,128,.75)', borderRadius: 3 },
+      { label:'เป้าหมาย',    data: tgt,  backgroundColor: 'rgba(200,144,10,.65)', borderRadius: 3 }
+    ]},
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position:'top', labels: { font:{size:9}, boxWidth:9 }}},
+      scales: { x: { ticks:{font:{size:8}}, grid:{display:false} }, y: { ticks:{callback: v => '฿'+(v/1e6).toFixed(1)+'M', font:{size:8}} }}
+    }
+  });
+}
+
+/* ═══════════════════════════════════════════
+   RISK + ALLOC
+═══════════════════════════════════════════ */
+function setRisk(lvl) {
+  riskLevel = lvl;
+  for (let i = 1; i <= 5; i++) {
+    const el = $('rb' + i);
+    if (i === lvl) { el.style.border = '1.5px solid #002b80'; el.style.background = '#e8f0ff'; }
+    else            { el.style.border = '1.5px solid #d4dcea'; el.style.background = '#fff'; }
+  }
+  renderAlloc();
+}
+function renderAlloc() {
+  const d = RISK_DATA[riskLevel];
+  if (allocChart) allocChart.destroy();
+  allocChart = new Chart($('allocC').getContext('2d'), {
+    type: 'doughnut',
+    data: { labels: d.alloc.map(a=>a.l+' '+a.v+'%'), datasets: [{ data: d.alloc.map(a=>a.v), backgroundColor: d.alloc.map(a=>a.c), borderWidth: 3, borderColor: '#fff' }] },
+    options: { responsive:true, maintainAspectRatio:false, cutout:'55%', plugins:{ legend:{ position:'bottom', labels:{ font:{size:9}, boxWidth:9 }}}}
+  });
+}
+
+/* ═══════════════════════════════════════════
+   PRODUCTS
+═══════════════════════════════════════════ */
+function renderProducts() {
+  const incY = V('income-y');
+  renderProdTable('prod-life', PRODUCTS.life, incY, 'life',
+    (p) => `<td>${p.code}</td><td>${fmt(calcPrem(p,incY))}</td><td><span class="pill pb">ชีวิต</span></td>`);
+  renderProdTable('prod-health', PRODUCTS.health, incY, 'health',
+    (p) => `<td>${p.coverage}</td><td>${fmt(calcPrem(p,incY))}</td>`);
+  renderProdTable('prod-ul', PRODUCTS.ul, incY, 'ul',
+    (p) => `<td class="f10">${p.highlight}</td><td>${fmt(calcPrem(p,incY))}</td>`);
+  renderProdTable('prod-annuity', PRODUCTS.annuity, incY, 'annuity',
+    (p) => `<td>${p.receive}</td><td>${fmt(calcPrem(p,incY))}</td>`);
+  if (mode === 'corporate') {
+    const emp = V('cemp') || 50;
+    renderProdTable('prod-corp', PRODUCTS.corp, incY, 'corp',
+      (p) => `<td>${p.coverage}</td><td>${fmt(p.basePrem * (p.name.includes('Group') ? emp : 1))}</td>`);
+  }
+  updateSelectedTotal(incY);
+}
+
+function renderProdTable(tbId, prods, incY, cat, extraCols) {
+  const tb = $(tbId);
+  if (!tb) return;
+  tb.innerHTML = prods.map((p, i) => {
+    const key = cat + '_' + i;
+    const checked = selectedProds.has(key) ? 'checked' : '';
+    const pri = p.priority === 'r' ? '<span class="pill pr">สูง</span>' : p.priority === 'y' ? '<span class="pill py">ปาน</span>' : '<span class="pill pg">ต่ำ</span>';
+    return `<tr>
+      <td class="fw" style="font-size:10.5px">${p.name}</td>
+      ${extraCols(p)}
+      <td><input type="checkbox" ${checked} onchange="toggleProd('${key}', this.checked, ${calcPrem(p,incY)}, '${p.name}')"></td>
+    </tr>`;
+  }).join('');
+}
+
+function calcPrem(p, incY) {
+  // Scale premium suggestion based on income
+  const scale = incY > 0 ? incY / 2400000 : 1;
+  return Math.round(p.basePrem * Math.max(0.5, Math.min(scale, 3)));
+}
+
+let selectedMap = {}; // key -> {name, prem}
+function toggleProd(key, checked, prem, name) {
+  if (checked) { selectedMap[key] = { name, prem }; }
+  else { delete selectedMap[key]; }
+  updateSelectedTotal(V('income-y'));
+  updateTax();
+}
+
+function updateSelectedTotal(incY) {
+  const total = Object.values(selectedMap).reduce((s, v) => s + v.prem, 0);
+  $('total-prem').textContent = fmt(total);
+  $('total-prem-m').textContent = fmt(total/12);
+  $('total-prem-pct').textContent = incY > 0 ? (total/incY*100).toFixed(1)+'%' : '0%';
+  $('kpi5').textContent = fmt(Math.min(total, 325000));
+  $('kb5').style.width = Math.min(total/325000*100, 100) + '%';
+}
+
+function updateTax() {
+  // Count by category
+  let lifeTotal = 0, healthTotal = 0, annuityTotal = 0;
+  for (const [key, v] of Object.entries(selectedMap)) {
+    if (key.startsWith('life'))    lifeTotal    += v.prem;
+    if (key.startsWith('health'))  healthTotal  += v.prem;
+    if (key.startsWith('annuity')) annuityTotal += v.prem;
+    if (key.startsWith('ul'))      lifeTotal    += v.prem;
+  }
+  const taxLife    = Math.min(lifeTotal, 100000);
+  const taxHealth  = Math.min(healthTotal, 25000);
+  const taxAnnuity = Math.min(annuityTotal, 200000);
+  const taxTotal   = taxLife + taxHealth + taxAnnuity;
+  $('tax-life').textContent    = fmt(taxLife);
+  $('tax-health').textContent  = fmt(taxHealth);
+  $('tax-annuity').textContent = fmt(taxAnnuity);
+  $('tax-total').textContent   = 'รวมลดหย่อนได้: ' + fmt(taxTotal);
+  $('kpi5').textContent        = fmt(taxTotal);
+}
+
+/* ═══════════════════════════════════════════
+   FINANCIAL STRUCTURE (PYRAMID)
+═══════════════════════════════════════════ */
+function renderStructure() {
+  const incY = V('income-y');
+  const layers = [
+    { num:1, color:'#002b80', name:'ชั้นป้องกัน (Protection)', sub:'ประกันชีวิต + ประกันสุขภาพ + โรคร้ายแรง', rec:'My Wealth Legacy / Smarter Health / Multi Care', prem: Math.round(incY * 0.05) },
+    { num:2, color:'#0c6e7a', name:'ชั้นสำรองฉุกเฉิน (Emergency)', sub:'เงินสดสำรอง 6 เดือน + ประกันอุบัติเหตุ', rec:'Basic Care OPD + กองทุนตลาดเงิน', prem: Math.round(incY * 0.03) },
+    { num:3, color:'#c8900a', name:'ชั้นลงทุน Unit Link (Investment)', sub:'ควบการลงทุน Unit Linked ยืดหยุ่น', rec:'My Style Protect / My Style Smart Pay 15', prem: Math.round(incY * 0.1) },
+    { num:4, color:'#15693f', name:'ชั้นเกษียณ (Retirement)', sub:'ประกันบำนาญ + ลดหย่อนภาษีสูงสุด', rec:'My Annuity Plus / My Annuity Five (A90/5)', prem: Math.round(incY * 0.08) },
+    { num:5, color:'#5e3a8a', name:'ชั้นมรดก (Legacy)', sub:'ตลอดชีพ + Unit Link มรดก + แผนองค์กร', rec:'My Wealth Legacy A99/6 / My Style Wealth Ultra', prem: Math.round(incY * 0.06) },
+  ];
+  $('struct-container').innerHTML = layers.map(l => `
+    <div class="struct-row">
+      <div class="struct-num" style="background:${l.color}">${l.num}</div>
+      <div class="struct-content">
+        <div class="struct-name" style="color:${l.color}">${l.name}</div>
+        <div class="struct-sub">${l.sub}<br><span style="color:#0c6e7a">→ ${l.rec}</span></div>
+      </div>
+      <div class="struct-right">
+        <div class="struct-amt" style="color:${l.color}">${fmt(l.prem)}</div>
+        <div class="struct-prem">แนะนำ/ปี</div>
+      </div>
+    </div>`).join('');
+}
+
+/* ═══════════════════════════════════════════
+   RESET
+═══════════════════════════════════════════ */
+function resetForm() {
+  if (!confirm('รีเซ็ตข้อมูลทั้งหมด?')) return;
+  ['fname','fphone','femail','cname','ccontact','cphone','cemail'].forEach(id=>{ if($(id))$(id).value='' });
+  $('fage').value=40; $('fkids').value=1; $('fdep').value=2;
+  $('income-y').value=2460000; $('save-y').value=320000;
+  $('fix-m').value=50783; $('var-m').value=127333;
+  $('curr-save').value=500000; $('total-debt').value=1200000; $('asset-val').value=3000000;
+  selectedMap = {};
+  calc();
+}
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+(function init() {
+  $('fdate').textContent = new Date().toLocaleDateString('th-TH', {year:'numeric',month:'long',day:'numeric'});
+  calc();
+  renderAlloc();
+})();
+</script>
+</body>
+</html>
